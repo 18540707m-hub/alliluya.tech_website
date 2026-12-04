@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101817">
+  <meta name="description" content="Alleluia helps teams see the patterns inside their text: vocabulary, rhythm, syntax, voice, and how those features change across a corpus.">
+  <title>Alleluia — Make language measurable</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #101817;
+      --panel: #172220;
+      --panel-light: #1e2b28;
+      --paper: #f1f1e9;
+      --muted: #aeb9b2;
+      --line: rgba(239, 244, 235, .15);
+      --lime: #d3fa70;
+      --orange: #ff9366;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 680; letter-spacing: -.04em; font-size: 20px; }
+    .mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--lime); color: var(--lime); border-radius: 50%; font: 17px var(--serif); }
+    .nav { display: flex; gap: 30px; align-items: center; color: var(--muted); font-size: 14px; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--paper); }
+    .nav .nav-cta { color: var(--ink); background: var(--lime); padding: 10px 16px; border-radius: 3px; font-weight: 650; }
+    .hero { padding: 92px 0 104px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(40px, 8vw, 112px); }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 25px; color: var(--lime); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--lime); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin-bottom: 24px; font: 400 clamp(54px, 7.4vw, 92px)/.98 var(--serif); letter-spacing: -.055em; }
+    h1 em { color: var(--lime); font-weight: 400; }
+    .lede { max-width: 540px; margin-bottom: 30px; color: #c3ccc4; font-size: 18px; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid var(--lime); border-radius: 3px; background: var(--lime); color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); background: #e0ff9a; }
+    .button.secondary { background: transparent; color: var(--paper); border-color: var(--line); }
+    .button.secondary:hover { border-color: var(--paper); }
+    .micro { margin: 17px 0 0; color: #84918a; font-size: 13px; }
+    .visual { position: relative; min-height: 410px; padding: 26px; border: 1px solid rgba(239, 244, 235, .18); background: radial-gradient(ellipse at 85% 0%, rgba(211, 250, 112, .12), transparent 42%), var(--panel); overflow: hidden; }
+    .visual::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.026) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(to bottom, black, transparent 85%); }
+    .viz-head, .viz-body, .viz-foot { position: relative; }
+    .viz-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .viz-tag { color: var(--lime); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .viz-title { margin: 25px 0 7px; font: 25px var(--serif); }
+    .viz-sub { margin: 0; color: var(--muted); font-size: 12px; }
+    .bars { display: grid; gap: 16px; margin-top: 28px; }
+    .bar-row { display: grid; grid-template-columns: 95px 1fr 36px; gap: 12px; align-items: center; color: #d7ded7; font-size: 12px; }
+    .track { height: 7px; background: #2d3935; border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; background: var(--lime); border-radius: inherit; }
+    .fill.alt { background: var(--orange); }
+    .bar-row b { color: var(--muted); font-size: 11px; font-weight: 500; text-align: right; }
+    .viz-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+    .stat { padding: 14px; border: 1px solid var(--line); background: rgba(16,24,23,.5); }
+    .stat strong { display: block; color: var(--lime); font: 25px var(--serif); }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .caption { position: absolute; right: 0; bottom: -34px; color: #738078; font-size: 11px; }
+    .proof { padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .proof-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .proof-label { max-width: 200px; color: var(--muted); font-size: 12px; }
+    .proof-items { display: flex; flex-wrap: wrap; gap: 12px 32px; color: #d8ddd6; font-size: 13px; }
+    .proof-items span::before { content: "•"; margin-right: 9px; color: var(--lime); }
+    .section { padding: 106px 0; }
+    .section-head { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: end; margin-bottom: 46px; }
+    .section-kicker { margin: 0 0 14px; color: var(--orange); font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font: 400 clamp(38px, 5vw, 60px)/1.05 var(--serif); letter-spacing: -.045em; }
+    .section-intro { max-width: 530px; margin: 0; color: var(--muted); font-size: 17px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { min-height: 245px; padding: 26px; border: 1px solid var(--line); background: var(--panel); }
+    .card-icon { width: 38px; height: 38px; margin-bottom: 34px; display: grid; place-items: center; border: 1px solid rgba(211,250,112,.45); color: var(--lime); font: 19px var(--serif); }
+    .card h3 { margin-bottom: 10px; font: 23px var(--serif); }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+    .method { background: #e9ebe1; color: var(--ink); }
+    .method .section-kicker { color: #576d36; }
+    .method .section-intro { color: #52605a; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(16,24,23,.22); }
+    .step { padding: 26px 28px 0 0; }
+    .step + .step { padding-left: 28px; border-left: 1px solid rgba(16,24,23,.22); }
+    .step-no { color: #6a784f; font: 16px var(--serif); }
+    .step h3 { margin: 22px 0 10px; font: 25px var(--serif); }
+    .step p { max-width: 300px; margin: 0; color: #52605a; font-size: 14px; }
+    .method .button { margin-top: 34px; background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .method .button:hover { background: #293834; }
+    .closing { padding: 92px 0 100px; text-align: center; }
+    .closing .eyebrow { justify-content: center; }
+    .closing h2 { max-width: 720px; margin: 0 auto 21px; }
+    .closing p { max-width: 560px; margin: 0 auto 28px; color: var(--muted); }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--paper); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding: 70px 0 82px; gap: 48px; }
+      .visual { max-width: 600px; width: 100%; }
+      .section-head { grid-template-columns: 1fr; gap: 20px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      .card-icon { margin-bottom: 22px; }
+      .proof-inner { align-items: flex-start; flex-direction: column; }
+      .proof-label { max-width: none; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 1160px); }
+      .topbar { height: 68px; }
+      .nav { gap: 14px; font-size: 13px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-cta { padding: 9px 12px; }
+      .hero { padding-top: 58px; }
+      h1 { font-size: clamp(48px, 15vw, 70px); }
+      .lede { font-size: 16px; }
+      .visual { min-height: 390px; padding: 18px; }
+      .bar-row { grid-template-columns: 83px 1fr 30px; gap: 8px; }
+      .section { padding: 76px 0; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step + .step { padding: 23px 0; border-left: 0; border-bottom: 1px solid rgba(16,24,23,.18); }
+      .step h3 { margin-top: 13px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="Alleluia home"><span class="mark" aria-hidden="true">A</span>Alleluia</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#approach">Approach</a>
+      <a href="#use-cases">Use cases</a>
+      <a class="nav-cta" href="https://github.com/18540707m-hub">Discuss a pilot</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">Text analysis for teams</p>
+        <h1>Make language <em>measurable.</em></h1>
+        <p class="lede">See how vocabulary, sentence rhythm, syntax, and voice shift across the texts your business depends on.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/18540707m-hub">Discuss a pilot</a>
+          <a class="button secondary" href="#approach">How it works</a>
+        </div>
+        <p class="micro">A research-led pilot, scoped around your text and a question your team needs answered.</p>
+      </div>
+      <div class="visual" role="img" aria-label="Illustrative dashboard comparing language patterns across two text samples">
+        <div class="viz-head"><span>TEXT PATTERN SNAPSHOT</span><span class="viz-tag">Illustrative</span></div>
+        <h2 class="viz-title">Two voices, one corpus</h2>
+        <p class="viz-sub">Compare patterns across samples, sections, or time.</p>
+        <div class="bars">
+          <div class="bar-row"><span>Lexical range</span><div class="track"><div class="fill" style="width:78%"></div></div><b>A</b></div>
+          <div class="bar-row"><span>Sentence rhythm</span><div class="track"><div class="fill alt" style="width:61%"></div></div><b>B</b></div>
+          <div class="bar-row"><span>Function words</span><div class="track"><div class="fill" style="width:67%"></div></div><b>A</b></div>
+          <div class="bar-row"><span>Syntax pattern</span><div class="track"><div class="fill alt" style="width:84%"></div></div><b>B</b></div>
+        </div>
+        <div class="viz-foot">
+          <div class="stat"><strong>01 → 02</strong><span>Compare text samples</span></div>
+          <div class="stat"><strong>Many → clear</strong><span>Turn measures into questions</span></div>
+        </div>
+        <span class="caption">Illustrative interface — not a product screenshot</span>
+      </div>
+    </section>
+
+    <div class="proof">
+      <div class="wrap proof-inner">
+        <div class="proof-label">A practical lens on language already in your business.</div>
+        <div class="proof-items"><span>Compare text samples</span><span>Trace change over time</span><span>Find patterns worth testing</span></div>
+      </div>
+    </div>
+
+    <section class="wrap section" id="use-cases">
+      <div class="section-head">
+        <div><p class="section-kicker">Where it can help</p><h2>Start with the text. Follow the business question.</h2></div>
+        <p class="section-intro">Stylometric measures can help teams describe and compare language patterns. The pilot tests whether those patterns answer a useful question for your work.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">↗</div>
+          <h3>Sales scripts</h3>
+          <p>Compare script versions, speaker turns, or successful and unsuccessful examples to surface differences your team can investigate.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">✳</div>
+          <h3>Social content</h3>
+          <p>Map changes in vocabulary, sentence shape, and voice across campaigns, channels, or publishing periods.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">∿</div>
+          <h3>Brand and editorial voice</h3>
+          <p>Describe the language patterns that distinguish samples and give editors a more concrete basis for review.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="method section" id="approach">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">A focused pilot</p><h2>From a pile of text to a testable readout.</h2></div>
+          <p class="section-intro">No black-box promise. We agree on a corpus and a decision first, then check whether structured language analysis adds something your current process misses.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-no">01</span><h3>Choose the question</h3><p>Pick a bounded business question, such as how two script versions differ or how a brand voice changed.</p></article>
+          <article class="step"><span class="step-no">02</span><h3>Compare the language</h3><p>Analyze agreed text samples using measures of vocabulary, frequency, rhythm, syntax, and variation across sections.</p></article>
+          <article class="step"><span class="step-no">03</span><h3>Review what matters</h3><p>Receive a plain-language report with observed patterns, limits, and practical next tests for your team.</p></article>
+        </div>
+        <a class="button" href="https://github.com/18540707m-hub">Discuss a pilot</a>
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <p class="eyebrow">Start small. Learn something real.</p>
+      <h2>Bring one text problem worth understanding.</h2>
+      <p>We’ll scope a compact pilot around your material, your question, and what a useful result would look like.</p>
+      <a class="button" href="https://github.com/18540707m-hub">Start a conversation</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Alleluia · Research-led text analysis</span>
+      <div class="footer-links"><a href="https://github.com/18540707m-hub/stylometry-">Research project</a><a href="https://github.com/18540707m-hub">Contact</a></div>
+    </div>
+  </footer>
+</body>
+</html>
